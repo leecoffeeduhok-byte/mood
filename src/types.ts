@@ -24,6 +24,7 @@ export interface EventInfo {
   address: string;
   city: string;
   locationUrl?: string;
+  googleMapsUrl?: string;
   wazeUrl?: string;
   dressCode: string;
   dressCodeDesc: string;
