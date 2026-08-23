@@ -10,7 +10,7 @@ export const SplashView: React.FC<SplashViewProps> = ({ onComplete }) => {
   useEffect(() => {
     const timer = setTimeout(() => {
       onComplete();
-    }, 4000);
+    }, 3000);
 
     return () => clearTimeout(timer);
   }, [onComplete]);
