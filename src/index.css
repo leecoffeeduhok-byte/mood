@@ -11,6 +11,7 @@
     --font-italiana: 'Italiana', serif;
     --font-montserrat: 'Montserrat', sans-serif;
     --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-arabic: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', sans-serif;
 
     /* Theme Anchor Colors */
     --color-primary: #EBDEBE;
@@ -28,7 +29,17 @@
     touch-action: manipulation;
     background-color: #EBDEBE;
     color: #24180F;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transform: translateZ(0);
   }
+}
+
+/* GPU Acceleration and Smooth Rendering */
+.gpu-layer {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
 }
 
 .font-cinzel {
@@ -61,6 +72,10 @@
 
 .font-montserrat {
   font-family: var(--font-montserrat);
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
 }
 
 .font-body {

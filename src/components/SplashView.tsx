@@ -26,9 +26,14 @@ export const SplashView: React.FC<SplashViewProps> = ({ onComplete }) => {
         if (e.key === 'Enter' || e.key === ' ') onComplete();
       }}
     >
-      {/* Ambient Lighting Background */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-gradient-to-b from-[#DE6D27]/15 via-[#FAF4E6]/40 to-transparent rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-[#FFFFFF]/30 rounded-full blur-2xl pointer-events-none" />
+      {/* Ambient Lighting Background - Optimized zero-cost radial gradients */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 50%, rgba(222, 109, 39, 0.14) 0%, rgba(250, 244, 230, 0.45) 45%, transparent 70%)',
+        }}
+      />
 
       {/* Decorative Outer Frame with #DE6D27 Inset Lines */}
       <div className="absolute inset-4 sm:inset-6 border border-[#DE6D27]/35 rounded-2xl pointer-events-none shadow-[inset_0_0_20px_rgba(222,109,39,0.06)]">

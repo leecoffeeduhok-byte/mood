@@ -1,6 +1,6 @@
 {
   "name": "Remix Mood Lounge Invitation",
-  "description": "A luxury interactive invitation card experience for Mood Lounge featuring smooth envelope opening animations and VIP card reveal.",
+  "description": "A luxury interactive VIP invitation card experience for Mood Lounge featuring multilingual support (Kurdish Bahdini of Duhok, Arabic, English), live event countdown, Google Maps venue navigation, and interactive envelope animation.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { AppStage } from './types';
+import { AppStage, Language } from './types';
 import { SplashView } from './components/SplashView';
+import { LanguageSelectView } from './components/LanguageSelectView';
 import { EnvelopeView } from './components/EnvelopeView';
 import { InvitationCard } from './components/InvitationCard';
 
 export default function App() {
   const [stage, setStage] = useState<AppStage>('splash');
+  const [language, setLanguage] = useState<Language>('ku');
   const [guestName, setGuestName] = useState<string>('Honored Guest');
 
   return (
@@ -17,24 +19,43 @@ export default function App() {
             key="stage-splash"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0, scale: 1.05 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full h-full flex flex-col items-center justify-center overflow-hidden"
+            exit={{ opacity: 0, scale: 1.02 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full h-full flex flex-col items-center justify-center overflow-hidden gpu-layer"
           >
-            <SplashView onComplete={() => setStage('envelope')} />
+            <SplashView onComplete={() => setStage('language')} />
+          </motion.div>
+        )}
+
+        {stage === 'language' && (
+          <motion.div
+            key="stage-language"
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 1.02 }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full h-full flex flex-col items-center justify-center overflow-hidden gpu-layer"
+          >
+            <LanguageSelectView
+              currentLanguage={language}
+              onSelectLanguage={setLanguage}
+              onContinue={() => setStage('envelope')}
+            />
           </motion.div>
         )}
 
         {stage === 'envelope' && (
           <motion.div
             key="stage-envelope"
-            initial={{ opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.04 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full h-full flex flex-col items-center justify-center overflow-hidden"
+            exit={{ opacity: 0, scale: 1.02 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full h-full flex flex-col items-center justify-center overflow-hidden gpu-layer"
           >
             <EnvelopeView
+              language={language}
+              onLanguageChange={setLanguage}
               guestName={guestName}
               onOpenComplete={() => setStage('card')}
             />
@@ -44,13 +65,15 @@ export default function App() {
         {stage === 'card' && (
           <motion.div
             key="stage-card"
-            initial={{ opacity: 0, y: 20, scale: 0.96 }}
+            initial={{ opacity: 0, y: 15, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full h-full flex flex-col items-center justify-center overflow-hidden"
+            exit={{ opacity: 0, scale: 0.98 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full h-full flex flex-col items-center justify-center overflow-hidden gpu-layer"
           >
             <InvitationCard
+              language={language}
+              onLanguageChange={setLanguage}
               guestName={guestName}
               onUpdateGuestName={setGuestName}
               onReplay={() => setStage('envelope')}

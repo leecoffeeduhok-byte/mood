@@ -66,6 +66,30 @@ export function playSealBreakSound() {
   }
 }
 
+export function playButtonChime() {
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const freqs = [659.25, 783.99, 1046.5]; // E5, G5, C6
+    freqs.forEach((f, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f, now + idx * 0.04);
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.setValueAtTime(0.06, now + idx * 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6 + idx * 0.1);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + idx * 0.04);
+      osc.stop(now + 0.8);
+    });
+  } catch (e) {
+    console.debug('Audio error', e);
+  }
+}
+
 export function playOpenWhooshSound() {
   try {
     const ctx = getAudioContext();
