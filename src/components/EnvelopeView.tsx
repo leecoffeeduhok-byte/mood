@@ -281,16 +281,16 @@ export const EnvelopeView: React.FC<EnvelopeViewProps> = ({
             }}
           >
             {/* Terracotta/Espresso foil stamp on bottom flap */}
-            <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-2">
-              <div className="h-[1.5px] w-6 bg-gradient-to-r from-transparent to-[#DE6D27]" />
+            <div className="absolute bottom-2.5 left-0 right-0 w-full flex items-center justify-center gap-2.5 px-4 text-center pointer-events-none">
+              <div className="h-[1px] w-6 sm:w-8 bg-gradient-to-r from-transparent to-[#DE6D27]" />
               <span
-                className={`text-[8px] sm:text-[9px] uppercase text-[#24180F] font-bold ${
-                  language === 'ku' || language === 'ar' ? 'font-arabic tracking-normal' : 'font-cinzel tracking-[0.35em]'
+                className={`text-[8px] sm:text-[9.5px] uppercase text-[#24180F] font-bold whitespace-nowrap select-none ${
+                  language === 'ku' || language === 'ar' ? 'font-arabic tracking-normal' : 'font-cinzel tracking-[0.25em]'
                 }`}
               >
                 {t.envelopeBottomMood}
               </span>
-              <div className="h-[1.5px] w-6 bg-gradient-to-l from-transparent to-[#DE6D27]" />
+              <div className="h-[1px] w-6 sm:w-8 bg-gradient-to-l from-transparent to-[#DE6D27]" />
             </div>
           </div>
 
